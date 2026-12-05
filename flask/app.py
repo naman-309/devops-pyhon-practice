@@ -4,9 +4,16 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "hello py"
+    return "well come to the  home"
+
+
+
+@app.route('/second')
+def second():
+    return "well come to the  home"
+
 
 
 if __name__ =='__main__':
 
-  app.run()
+  app.run(debug=True)
