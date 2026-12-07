@@ -9,5 +9,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "dotenv": "^18.0.10"
+  }
 }
