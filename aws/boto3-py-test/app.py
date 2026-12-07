@@ -2,8 +2,7 @@ import boto3
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
-
+load_dotenv(override=True)
 ACCESS_KEY_ID = os.getenv('ACCESS_KEY_ID')
 SECRET_ACCESS_KEY = os.getenv('SECRET_ACCESS_KEY')
 
