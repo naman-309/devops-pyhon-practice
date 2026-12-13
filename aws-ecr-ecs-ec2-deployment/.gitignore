@@ -1,0 +1,3 @@
+# Dependencies (ignores node_modules in root and all subfolders)
+node_modules/
+
