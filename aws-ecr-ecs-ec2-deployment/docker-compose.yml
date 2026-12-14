@@ -1,21 +1,15 @@
 services:
-  gateway-api:
-    build: ./gateway-api
-    image: naman309/gateway-api:v1
-    container_name: gateway-api
-    expose:
-      - "5000"
-    networks:
-      - app-net
-
   monitor-ui:
     build: ./monitor-ui
-    image: naman309/monitor-ui:v1
     container_name: monitor-ui
     expose:
+      - "5173"
+
+  gateway-api:
+    build: ./gateway-api
+    container_name: gateway-api
+    expose:
       - "3000"
-    networks:
-      - app-net
 
   nginx:
     image: nginx:alpine
@@ -23,13 +17,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - gateway-api
       - monitor-ui
-    networks:
-      - app-net
-
-networks:
-  app-net:
-    driver: bridge
+      - gateway-api
