@@ -1,7 +1,7 @@
 services:
   gateway-api:
     build: ./gateway-api
-    image: naman309/gateway-api:v1
+    image: devops-py/gateway-api:v1
     container_name: gateway-api
     expose:
       - "5000"
@@ -10,7 +10,7 @@ services:
 
   monitor-ui:
     build: ./monitor-ui
-    image: naman309/monitor-ui:v1
+    image: devops-py/monitor-ui:v1
     container_name: monitor-ui
     expose:
       - "3000"
