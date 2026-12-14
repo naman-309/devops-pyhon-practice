@@ -1,87 +1,54 @@
-import React, { useState } from 'react';
 
-export default function App() {
+import { useState } from "react";
+
+function App() {
     const [logs, setLogs] = useState([]);
-    const [status, setStatus] = useState(null);
 
     const sendRequest = async () => {
         try {
-            // Relative path '/api/ping' goes straight to Nginx on Port 80
-            const res = await fetch('/api/ping');
-            const data = await res.json();
+            const response = await fetch("http://localhost:3000/api/ping");
+            const data = await response.json();
 
-            setStatus({ code: res.status, ...data });
-            setLogs((prev) => [
+            setLogs((previousLogs) => [
                 {
-                    time: new Date().toLocaleTimeString(),
-                    code: res.status,
-                    ...data,
+                    status: response.status,
+                    message: data.message,
+                    time: new Date().toLocaleTimeString()
                 },
-                ...prev.slice(0, 9),
+                ...previousLogs
             ]);
-        } catch (err) {
-            setStatus({ code: 502, message: 'Nginx Bad Gateway - Backend unreachable' });
+        } catch (error) {
+            setLogs((previousLogs) => [
+                {
+                    status: "ERROR",
+                    message: error.message,
+                    time: new Date().toLocaleTimeString()
+                },
+                ...previousLogs
+            ]);
         }
     };
 
     return (
-        <div style={{ maxWidth: '600px', margin: '50px auto', padding: '20px' }}>
+        <div style={{ padding: "30px", fontFamily: "Arial" }}>
             <h1>API Rate-Limiter Playground</h1>
-            <p style={{ color: '#94a3b8' }}>
-                Max <strong>5 requests / minute</strong> per IP via Nginx Reverse Proxy
-            </p>
 
-            <button
-                onClick={sendRequest}
-                style={{
-                    padding: '12px 24px',
-                    fontSize: '16px',
-                    fontWeight: 'bold',
-                    backgroundColor: '#3b82f6',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '8px',
-                    cursor: 'pointer',
-                    marginTop: '10px',
-                }}
-            >
+            <p>Test your API rate limiter.</p>
+
+            <button onClick={sendRequest}>
                 Send Request
             </button>
 
-            {status && (
-                <div
-                    style={{
-                        marginTop: '20px',
-                        padding: '16px',
-                        borderRadius: '8px',
-                        backgroundColor: status.code === 200 ? '#064e3b' : '#7f1d1d',
-                        border: `1px solid ${status.code === 200 ? '#10b981' : '#ef4444'}`,
-                    }}
-                >
-                    <div><strong>HTTP {status.code}:</strong> {status.message}</div>
-                    {status.ip && <div style={{ fontSize: '14px', marginTop: '6px' }}>Detected Client IP: <code>{status.ip}</code> | Remaining: <strong>{status.remaining}</strong> | Resets in: {status.resetInSeconds}s</div>}
-                </div>
-            )}
+            <h2>Request Logs</h2>
 
-            <h3 style={{ marginTop: '30px' }}>Request Log (Latest 10)</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {logs.map((log, idx) => (
-                    <div
-                        key={idx}
-                        style={{
-                            padding: '10px 14px',
-                            backgroundColor: '#1e293b',
-                            borderRadius: '6px',
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            borderLeft: `4px solid ${log.code === 200 ? '#10b981' : '#ef4444'}`,
-                        }}
-                    >
-                        <span>[{log.time}] <strong>{log.code}</strong> - {log.message}</span>
-                        <span style={{ color: '#94a3b8' }}>{log.ip}</span>
-                    </div>
-                ))}
-            </div>
+            {logs.map((log, index) => (
+                <div key={index} style={{ marginBottom: "10px" }}>
+                    <strong>{log.status}</strong> - {log.message}
+                    <small> ({log.time})</small>
+                </div>
+            ))}
         </div>
     );
 }
+
+export default App;
