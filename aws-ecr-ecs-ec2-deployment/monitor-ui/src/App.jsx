@@ -6,7 +6,7 @@ function App() {
 
     const sendRequest = async () => {
         try {
-            const response = await fetch("http://localhost:3000/api/ping");
+            const response = await fetch("/api/ping");
             const data = await response.json();
 
             setLogs((previousLogs) => [

@@ -3,7 +3,9 @@ import { rateLimit } from "express-rate-limit";
 import cors from "cors";
 
 const app = express();
+
 const PORT = 3000;
+app.set("trust proxy", 1);
 
 const limiter = rateLimit({
     windowMs: 60 * 1000, // 1 minute
