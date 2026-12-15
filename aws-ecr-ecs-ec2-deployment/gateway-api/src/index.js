@@ -18,7 +18,7 @@ const limiter = rateLimit({
     },
 });
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors());
 app.use("/api", limiter);
 
 app.get("/api/ping", (req, res) => {
